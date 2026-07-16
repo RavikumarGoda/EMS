@@ -66,6 +66,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
           department: employee.department,
           designation: employee.designation,
           status: employee.status,
+          profileImage: employee.profileImage,
         },
       },
     });
@@ -141,6 +142,7 @@ export const getMe = async (req: AuthRequest, res: Response): Promise<void> => {
         status: true,
         role: true,
         managerId: true,
+        profileImage: true,
         manager: { select: { id: true, name: true, designation: true } },
         createdAt: true,
       },

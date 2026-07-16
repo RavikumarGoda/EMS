@@ -38,7 +38,7 @@ export default function EmployeeDetailPage() {
   if (!employee) return null;
 
   const canEdit = user?.role === 'SUPER_ADMIN' || user?.role === 'HR_MANAGER' || user?.id === employee.id;
-  const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(employee.name)}&background=6366f1&color=fff&size=128&bold=true`;
+  const avatarUrl = employee.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(employee.name)}&background=6366f1&color=fff&size=128&bold=true`;
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto' }}>
@@ -57,7 +57,7 @@ export default function EmployeeDetailPage() {
             <Image
               src={avatarUrl} alt={employee.name}
               width={96} height={96}
-              style={{ borderRadius: '50%', margin: '0 auto 1rem', display: 'block', boxShadow: '0 8px 24px rgba(99,102,241,0.3)' }}
+              style={{ borderRadius: '50%', margin: '0 auto 1rem', display: 'block', boxShadow: '0 8px 24px rgba(99,102,241,0.3)', objectFit: 'cover', aspectRatio: '1/1' }}
               unoptimized
             />
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{employee.name}</h2>

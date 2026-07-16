@@ -78,7 +78,7 @@ export const getAllEmployees = async (req: AuthRequest, res: Response): Promise<
         select: {
           id: true, employeeId: true, name: true, email: true, phone: true,
           department: true, designation: true, salary: true, joiningDate: true,
-          status: true, role: true, managerId: true,
+          status: true, role: true, managerId: true, profileImage: true,
           manager: { select: { id: true, name: true, designation: true } },
           createdAt: true,
         },
@@ -111,7 +111,7 @@ export const getEmployee = async (req: AuthRequest, res: Response): Promise<void
       select: {
         id: true, employeeId: true, name: true, email: true, phone: true,
         department: true, designation: true, salary: true, joiningDate: true,
-        status: true, role: true, managerId: true,
+        status: true, role: true, managerId: true, profileImage: true,
         manager: { select: { id: true, name: true, designation: true, department: true } },
         reportees: {
           where: { isDeleted: false },
@@ -134,7 +134,7 @@ export const getEmployee = async (req: AuthRequest, res: Response): Promise<void
 
 export const createEmployee = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { name, email, phone, password, department, designation, salary, joiningDate, status, role, managerId } = req.body as Record<string, string>;
+    const { name, email, phone, password, department, designation, salary, joiningDate, status, role, managerId, profileImage } = req.body as Record<string, string>;
 
     if (req.user!.role === 'HR_MANAGER' && role === 'SUPER_ADMIN') {
       res.status(403).json({ success: false, message: 'HR cannot create Super Admin' });
@@ -162,11 +162,12 @@ export const createEmployee = async (req: AuthRequest, res: Response): Promise<v
         status: (status as Status) || Status.ACTIVE,
         role: (role as Role) || Role.EMPLOYEE,
         managerId: managerId || null,
+        profileImage: profileImage || null,
       },
       select: {
         id: true, employeeId: true, name: true, email: true, phone: true,
         department: true, designation: true, salary: true, joiningDate: true,
-        status: true, role: true, managerId: true, createdAt: true,
+        status: true, role: true, managerId: true, profileImage: true, createdAt: true,
       },
     });
 
@@ -194,11 +195,11 @@ export const updateEmployee = async (req: AuthRequest, res: Response): Promise<v
         res.status(403).json({ success: false, message: 'Access denied' });
         return;
       }
-      const { name, phone } = req.body as Record<string, string>;
+      const { name, phone, profileImage } = req.body as Record<string, string>;
       const updated = await prisma.employee.update({
         where: { id },
-        data: { name, phone },
-        select: { id: true, name: true, phone: true, email: true },
+        data: { name, phone, ...(profileImage !== undefined && { profileImage }) },
+        select: { id: true, name: true, phone: true, email: true, profileImage: true },
       });
       res.status(200).json({ success: true, data: updated });
       return;
@@ -211,7 +212,7 @@ export const updateEmployee = async (req: AuthRequest, res: Response): Promise<v
       }
     }
 
-    const { name, email, phone, department, designation, salary, joiningDate, status, role, managerId } = req.body as Record<string, string | undefined>;
+    const { name, email, phone, department, designation, salary, joiningDate, status, role, managerId, profileImage } = req.body as Record<string, string | undefined>;
 
     const updated = await prisma.employee.update({
       where: { id },
@@ -226,11 +227,12 @@ export const updateEmployee = async (req: AuthRequest, res: Response): Promise<v
         ...(status && { status: status as Status }),
         ...(role && { role: role as Role }),
         ...(managerId !== undefined && { managerId: managerId || null }),
+        ...(profileImage !== undefined && { profileImage: profileImage || null }),
       },
       select: {
         id: true, employeeId: true, name: true, email: true, phone: true,
         department: true, designation: true, salary: true, joiningDate: true,
-        status: true, role: true, managerId: true, updatedAt: true,
+        status: true, role: true, managerId: true, profileImage: true, updatedAt: true,
       },
     });
 

@@ -20,7 +20,7 @@ export default function EmployeeForm({ isEdit = false }: Props) {
     name: '', email: '', phone: '', password: '',
     department: 'Engineering', designation: '', salary: 0,
     joiningDate: new Date().toISOString().split('T')[0],
-    status: 'ACTIVE', role: 'EMPLOYEE', managerId: '',
+    status: 'ACTIVE', role: 'EMPLOYEE', managerId: '', profileImage: '',
   });
   const [managers, setManagers] = useState<Employee[]>([]);
   const [loading, setLoading] = useState(false);
@@ -41,6 +41,7 @@ export default function EmployeeForm({ isEdit = false }: Props) {
           department: emp.department, designation: emp.designation,
           salary: emp.salary, joiningDate: emp.joiningDate.split('T')[0],
           status: emp.status, role: emp.role, managerId: emp.managerId || '',
+          profileImage: emp.profileImage || '',
         });
       }).catch(() => {}).finally(() => setFetching(false));
     }
@@ -78,6 +79,25 @@ export default function EmployeeForm({ isEdit = false }: Props) {
     } catch (err: any) {
       setErrors({ submit: err.response?.data?.message || 'Operation failed' });
     } finally { setLoading(false); }
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      setErrors(prev => ({ ...prev, profileImage: 'Image size must be less than 2MB' }));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setForm(prev => ({ ...prev, profileImage: reader.result as string }));
+      setErrors(prev => {
+        const next = { ...prev };
+        delete next.profileImage;
+        return next;
+      });
+    };
+    reader.readAsDataURL(file);
   };
 
   const set = (field: keyof EmployeeFormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
@@ -142,6 +162,35 @@ export default function EmployeeForm({ isEdit = false }: Props) {
                 {errors[field] && <p style={{ color: '#ef4444', fontSize: '0.72rem', marginTop: '0.25rem' }}>{errors[field]}</p>}
               </div>
             ))}
+            
+            <div style={{ gridColumn: '1 / -1', marginTop: '0.5rem' }}>
+              <label style={{ display: 'block', color: 'var(--text-secondary)', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Profile Photo</label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', padding: '1rem', background: 'rgba(255,255,255,0.02)', border: '1px dashed var(--border)', borderRadius: 12 }}>
+                <div style={{ position: 'relative', width: 64, height: 64, borderRadius: '50%', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                  {form.profileImage ? (
+                    <img src={form.profileImage} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--text-muted)" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                  )}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <label className="btn-secondary" style={{ padding: '0.4rem 0.75rem', fontSize: '0.8rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                      Upload Photo
+                      <input type="file" accept="image/png, image/jpeg" style={{ display: 'none' }} onChange={handleImageChange} />
+                    </label>
+                    {form.profileImage && (
+                      <button type="button" className="btn-danger" style={{ padding: '0.4rem 0.75rem', fontSize: '0.8rem', background: 'rgba(239,68,68,0.1)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.2)' }} onClick={() => setForm(prev => ({ ...prev, profileImage: '' }))}>
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Supported formats: PNG, JPG. Max size: 2MB.</span>
+                  {errors.profileImage && <p style={{ color: '#ef4444', fontSize: '0.72rem', marginTop: '0.1rem' }}>{errors.profileImage}</p>}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 

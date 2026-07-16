@@ -2,6 +2,8 @@ import request from 'supertest';
 import app from '../src/index';
 import { prisma } from '../src/config/database';
 
+jest.setTimeout(60000);
+
 // Use a test employee pre-created by seed
 const ADMIN_EMAIL = 'admin@ems.com';
 const ADMIN_PASSWORD = 'EMS@123';

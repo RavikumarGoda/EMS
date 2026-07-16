@@ -23,11 +23,12 @@ A full-stack **Employee Management System** built as a Full Stack Developer Hiri
 - **Authentication** — Login/logout with JWT, bcrypt password hashing, protected routes, auto refresh token
 - **Role-Based Access Control** — Super Admin, HR Manager, Employee with granular per-route enforcement
 - **Dashboard** — Stats cards, department pie chart, role bar chart, monthly joiners chart
-- **Employee CRUD** — Create, read, update, soft delete with all required fields
+- **Employee CRUD** — Create, read, update, soft delete with **device PNG/JPG profile photo uploads** (converted to Base64 strings on-the-fly and persisted in PostgreSQL)
 - **Org Hierarchy** — Assign managers, circular reference prevention, interactive expandable tree
 - **Search, Filter & Sort** — Debounced search, multi-filter, column sort, paginated results
 
 ### ⭐ Bonus Features
+- **Profile Photo Device Upload** — drag-and-drop file picker with image previews converting file attachments (<2MB) to Base64
 - **CSV Import** — Upload a CSV file to bulk-import employees (Super Admin only)
 - **Dark/Light Mode** — Theme toggle persisted to preference
 - **Docker** — Docker Compose for full-stack containerization
@@ -88,6 +89,8 @@ npm test
 ```
 
 ## 📡 API Documentation
+
+For detailed information on headers, query parameters, request body schemas, and JSON response examples for every endpoint, please refer to the full [API Documentation (API.md)](./API.md).
 
 ### Auth
 | Method | Endpoint | Auth | Description |

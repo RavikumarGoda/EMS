@@ -36,6 +36,7 @@ export interface Employee {
     department: Department;
     status: Status;
   }[];
+  profileImage?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -49,6 +50,7 @@ export interface AuthUser {
   department: Department;
   designation: string;
   status: Status;
+  profileImage?: string;
 }
 
 export interface LoginResponse {
@@ -103,6 +105,7 @@ export interface OrgNode {
   department: Department;
   role: Role;
   status: Status;
+  profileImage?: string;
   children: OrgNode[];
 }
 
@@ -118,4 +121,5 @@ export interface EmployeeFormData {
   status: Status;
   role: Role;
   managerId?: string;
+  profileImage?: string;
 }

@@ -10,6 +10,7 @@ interface OrgNode {
   department: string;
   role: string;
   status: string;
+  profileImage?: string;
   children: OrgNode[];
 }
 
@@ -24,6 +25,7 @@ const buildTree = (employees: any[], parentId: string | null = null): OrgNode[] 
       department: emp.department,
       role: emp.role,
       status: emp.status,
+      profileImage: emp.profileImage || null,
       children: buildTree(employees, emp.id),
     }));
 };
@@ -41,6 +43,7 @@ export const getOrgTree = async (req: AuthRequest, res: Response): Promise<void>
         role: true,
         status: true,
         managerId: true,
+        profileImage: true,
       },
       orderBy: { name: 'asc' },
     });

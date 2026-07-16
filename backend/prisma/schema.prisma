@@ -47,6 +47,7 @@ model Employee {
   managerId    String?
   manager      Employee?  @relation("Reports", fields: [managerId], references: [id])
   reportees    Employee[] @relation("Reports")
+  profileImage String?
   isDeleted    Boolean    @default(false)
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt

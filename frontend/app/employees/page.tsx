@@ -189,8 +189,8 @@ export default function EmployeesPage() {
                   <td>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                       <Image
-                        src={`https://ui-avatars.com/api/?name=${encodeURIComponent(emp.name)}&background=6366f1&color=fff&size=64&bold=true`}
-                        alt={emp.name} width={36} height={36} style={{ borderRadius: '50%', flexShrink: 0 }} unoptimized
+                        src={emp.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(emp.name)}&background=6366f1&color=fff&size=64&bold=true`}
+                        alt={emp.name} width={36} height={36} style={{ borderRadius: '50%', flexShrink: 0, objectFit: 'cover', aspectRatio: '1/1' }} unoptimized
                       />
                       <div>
                         <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.875rem' }}>{emp.name}</div>

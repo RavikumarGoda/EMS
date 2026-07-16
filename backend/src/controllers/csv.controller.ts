@@ -19,7 +19,8 @@ export const importCSV = async (req: AuthRequest, res: Response): Promise<void> 
 
     for (const record of records) {
       try {
-        const { name, email, phone, department, designation, salary, joiningDate, status, role } = record;
+        const { name, email, phone, department, designation, salary, joiningDate, status, role, profileImage, profile_image } = record;
+        const imgUrl = profileImage || profile_image || null;
 
         if (!name || !email || !department || !designation) {
           results.errors.push(`Row for ${email || 'unknown'}: missing required fields`);
@@ -54,6 +55,7 @@ export const importCSV = async (req: AuthRequest, res: Response): Promise<void> 
             joiningDate: joiningDate ? new Date(joiningDate) : new Date(),
             status: (Object.values(Status).includes(status as Status) ? status : 'ACTIVE') as Status,
             role: (Object.values(Role).includes(role as Role) ? role : 'EMPLOYEE') as Role,
+            profileImage: imgUrl,
           },
         });
         results.created++;
