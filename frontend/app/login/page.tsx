@@ -26,16 +26,6 @@ export default function LoginPage() {
     }
   };
 
-  const fillDemo = (role: 'admin' | 'hr' | 'emp') => {
-    const creds = {
-      admin: { email: 'admin@ems.com', password: 'EMS@123' },
-      hr: { email: 'hr@ems.com', password: 'EMS@123' },
-      emp: { email: 'neha@ems.com', password: 'EMS@123' },
-    };
-    setEmail(creds[role].email);
-    setPassword(creds[role].password);
-  };
-
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-primary)', padding: '1rem' }}>
       {/* Background orbs */}
@@ -127,27 +117,6 @@ export default function LoginPage() {
               ) : 'Sign In'}
             </button>
           </form>
-        </div>
-
-        {/* Demo logins */}
-        <div style={{ marginTop: '1.5rem', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 14, padding: '1.25rem' }}>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.875rem', textAlign: 'center' }}>Quick Demo Access</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
-            {[
-              { label: 'Super Admin', role: 'admin' as const, color: '#f59e0b' },
-              { label: 'HR Manager', role: 'hr' as const, color: '#6366f1' },
-              { label: 'Employee', role: 'emp' as const, color: '#10b981' },
-            ].map(({ label, role, color }) => (
-              <button
-                key={role}
-                onClick={() => fillDemo(role)}
-                style={{ background: `rgba(${color === '#f59e0b' ? '245,158,11' : color === '#6366f1' ? '99,102,241' : '16,185,129'},0.1)`, border: `1px solid ${color}30`, borderRadius: 8, padding: '0.5rem 0.25rem', color, fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', textAlign: 'center', marginTop: '0.75rem' }}>All passwords: <code style={{ background: 'var(--bg-secondary)', padding: '0.1rem 0.4rem', borderRadius: 4, color: 'var(--text-primary)' }}>EMS@123</code></p>
         </div>
       </div>
 
