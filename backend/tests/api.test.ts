@@ -5,8 +5,8 @@ import { prisma } from '../src/config/database';
 jest.setTimeout(60000);
 
 // Use a test employee pre-created by seed
-const ADMIN_EMAIL = 'admin@ems.com';
-const ADMIN_PASSWORD = 'EMS@123';
+const ADMIN_EMAIL = 'admin@wmp.com';
+const ADMIN_PASSWORD = 'WMP@123';
 
 let accessToken = '';
 
@@ -143,10 +143,10 @@ describe('RBAC Tests', () => {
   let employeeToken = '';
 
   beforeAll(async () => {
-    const hrRes = await request(app).post('/api/auth/login').send({ email: 'hr@ems.com', password: 'EMS@123' });
+    const hrRes = await request(app).post('/api/auth/login').send({ email: 'hr@wmp.com', password: 'WMP@123' });
     hrToken = hrRes.body.data?.accessToken || '';
 
-    const empRes = await request(app).post('/api/auth/login').send({ email: 'neha@ems.com', password: 'EMS@123' });
+    const empRes = await request(app).post('/api/auth/login').send({ email: 'neha@wmp.com', password: 'WMP@123' });
     employeeToken = empRes.body.data?.accessToken || '';
   });
 

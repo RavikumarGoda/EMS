@@ -46,7 +46,7 @@ export default function LoginPage() {
             Welcome Back
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-            Sign in to your EMS account
+            Sign in to your WMP account
           </p>
         </div>
 
@@ -117,6 +117,53 @@ export default function LoginPage() {
               ) : 'Sign In'}
             </button>
           </form>
+
+          {/* Demo Credentials Helper */}
+          <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border)', textAlign: 'left' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.75rem', textAlign: 'center' }}>
+              Quick Login (Demo Accounts)
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              {[
+                { label: 'Super Admin', email: 'admin@wmp.com', pwd: 'WMP@123', color: 'rgba(99,102,241,0.1)', textColor: '#6366f1' },
+                { label: 'HR Manager', email: 'hr@wmp.com', pwd: 'WMP@123', color: 'rgba(16,185,129,0.1)', textColor: '#10b981' },
+                { label: 'Employee', email: 'neha@wmp.com', pwd: 'WMP@123', color: 'rgba(245,158,11,0.1)', textColor: '#f59e0b' }
+              ].map((demo) => (
+                <button
+                  key={demo.label}
+                  type="button"
+                  onClick={() => {
+                    setEmail(demo.email);
+                    setPassword(demo.pwd);
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                    padding: '0.6rem 0.875rem',
+                    background: 'rgba(255, 255, 255, 0.02)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 10,
+                    cursor: 'pointer',
+                    fontSize: '0.75rem',
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = demo.textColor;
+                    e.currentTarget.style.background = demo.color;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border)';
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+                  }}
+                >
+                  <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{demo.label}</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>{demo.email}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

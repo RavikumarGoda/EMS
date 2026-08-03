@@ -147,7 +147,7 @@ export const createEmployee = async (req: AuthRequest, res: Response): Promise<v
       return;
     }
 
-    const hashedPassword = await bcrypt.hash(password || 'EMS@123', 10);
+    const hashedPassword = await bcrypt.hash(password || 'WMP@123', 10);
     const employeeId = await generateEmployeeId();
 
     const employee = await prisma.employee.create({

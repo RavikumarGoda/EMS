@@ -17,7 +17,7 @@ export default function HomePage() {
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
       <div style={{ textAlign: 'center' }}>
         <div style={{ width: 48, height: 48, borderRadius: '50%', border: '3px solid #6366f1', borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem' }} />
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Loading EMS...</p>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Loading WMP...</p>
       </div>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>

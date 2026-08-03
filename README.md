@@ -1,8 +1,8 @@
-# Employee Management System (EMS)
+# Workforce Management Platform (WMP)
 
-A full-stack **Employee Management System** built as a Full Stack Developer Hiring Assignment.
+A full-stack **Workforce Management Platform**.
 
-![EMS Dashboard](https://ui-avatars.com/api/?name=EMS+Dashboard&background=6366f1&color=fff&size=128)
+![WMP Dashboard](https://ui-avatars.com/api/?name=WMP+Dashboard&background=6366f1&color=fff&size=128)
 
 ## 🚀 Tech Stack
 
@@ -40,9 +40,9 @@ A full-stack **Employee Management System** built as a Full Stack Developer Hiri
 
 | Role | Email | Password |
 |---|---|---|
-| Super Admin | admin@ems.com | EMS@123 |
-| HR Manager | hr@ems.com | EMS@123 |
-| Employee | neha@ems.com | EMS@123 |
+| Super Admin | admin@wmp.com | WMP@123 |
+| HR Manager | hr@wmp.com | WMP@123 |
+| Employee | neha@wmp.com | WMP@123 |
 
 ## ⚙️ Local Setup
 
@@ -140,7 +140,7 @@ For detailed information on headers, query parameters, request body schemas, and
 ## 🗂️ Project Structure
 
 ```
-EMS/
+WMP/
 ├── backend/
 │   ├── prisma/
 │   │   ├── schema.prisma     # DB schema
@@ -174,6 +174,6 @@ EMS/
 
 ## 👤 Author
 
-Built by **RavikumarGoda** as a Full Stack Developer Hiring Assignment.
+Built by **RavikumarGoda**.
 
-GitHub: https://github.com/RavikumarGoda/EMS
+GitHub: https://github.com/RavikumarGoda/WMP

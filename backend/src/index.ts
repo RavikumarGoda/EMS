@@ -20,7 +20,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Health check
 app.get('/health', (_req, res) => {
-  res.status(200).json({ status: 'OK', message: 'EMS API is running', timestamp: new Date().toISOString() });
+  res.status(200).json({ status: 'OK', message: 'WMP API is running', timestamp: new Date().toISOString() });
 });
 
 // API Routes
@@ -35,7 +35,7 @@ app.use(errorHandler);
 
 if (process.env.NODE_ENV !== 'test') {
   const server = app.listen(PORT, () => {
-    console.log(`🚀 EMS Server running on http://localhost:${PORT}`);
+    console.log(`🚀 WMP Server running on http://localhost:${PORT}`);
     console.log(`📊 Environment: ${process.env.NODE_ENV}`);
   });
   server.on('error', (err) => {

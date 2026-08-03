@@ -61,8 +61,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
           {sidebarOpen && (
             <div>
-              <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>EMS</div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Management System</div>
+              <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>WMP</div>
+              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Management Platform</div>
             </div>
           )}
         </div>
@@ -117,7 +117,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </button>
             <div style={{ height: 20, width: 1, background: 'var(--border)' }} />
             <h2 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-              {NAV.find(n => pathname.startsWith(n.href))?.label || 'EMS'}
+              {NAV.find(n => pathname.startsWith(n.href))?.label || 'WMP'}
             </h2>
           </div>
 

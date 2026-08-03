@@ -1,7 +1,7 @@
 {
-  "name": "ems-backend",
+  "name": "wmp-backend",
   "version": "1.0.0",
-  "description": "Employee Management System - Backend API",
+  "description": "Workforce Management Platform - Backend API",
   "main": "dist/index.js",
   "scripts": {
     "dev": "nodemon --watch src --ext ts --exec npx tsx src/index.ts",
@@ -20,8 +20,8 @@
     "seed": "npx tsx prisma/seed.ts"
   },
   "keywords": [
-    "ems",
-    "employee",
+    "wmp",
+    "workforce",
     "management"
   ],
   "author": "RavikumarGoda",

@@ -4,8 +4,8 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 
 export const metadata: Metadata = {
-  title: "EMS – Employee Management System",
-  description: "A modern, secure Employee Management System with role-based access control and organizational hierarchy.",
+  title: "WMP – Workforce Management Platform",
+  description: "A modern, secure Workforce Management Platform with role-based access control and organizational hierarchy.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

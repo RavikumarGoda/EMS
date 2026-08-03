@@ -40,7 +40,7 @@ export const importCSV = async (req: AuthRequest, res: Response): Promise<void> 
 
         const count = await prisma.employee.count();
         const employeeId = `EMP-${String(count + 1).padStart(4, '0')}`;
-        const hashedPassword = await bcrypt.hash('EMS@123', 10);
+        const hashedPassword = await bcrypt.hash('WMP@123', 10);
 
         await prisma.employee.create({
           data: {

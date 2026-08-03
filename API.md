@@ -1,6 +1,6 @@
-# Employee Management System (EMS) — API Documentation
+# Workforce Management Platform (WMP) — API Documentation
 
-This document outlines the API endpoints, request schemas, authentication requirements, and response structures for the EMS backend.
+This document outlines the API endpoints, request schemas, authentication requirements, and response structures for the WMP backend.
 
 ## 📌 Global Configuration
 * **Base URL**: `http://localhost:5000/api` (Local Dev) or configured via `NEXT_PUBLIC_API_URL`
@@ -26,7 +26,7 @@ Authenticate a user and retrieve access/refresh tokens.
 * **Request Body**:
   ```json
   {
-    "email": "admin@ems.com",
+    "email": "admin@wmp.com",
     "password": "password"
   }
   ```
@@ -42,7 +42,7 @@ Authenticate a user and retrieve access/refresh tokens.
         "id": "c1a2b3c4-d5e6-f7g8...",
         "employeeId": "EMP-0001",
         "name": "Admin User",
-        "email": "admin@ems.com",
+        "email": "admin@wmp.com",
         "role": "SUPER_ADMIN",
         "department": "IT",
         "designation": "System Admin",
@@ -109,7 +109,7 @@ Fetch info of currently authenticated user.
     "success": true,
     "data": {
       "id": "c1a2b3c4-...",
-      "email": "admin@ems.com",
+      "email": "admin@wmp.com",
       "role": "SUPER_ADMIN",
       "name": "Admin User",
       "profileImage": "data:image/png;base64,..."
@@ -143,7 +143,7 @@ Retrieve a list of employees.
         "id": "c1a2b3...",
         "employeeId": "EMP-0010",
         "name": "Jane Doe",
-        "email": "jane@ems.com",
+        "email": "jane@wmp.com",
         "phone": "+91-9876543210",
         "department": "Engineering",
         "designation": "Backend Engineer",
@@ -176,7 +176,7 @@ Retrieve a list of employees.
       "id": "c1a2b3...",
       "employeeId": "EMP-0010",
       "name": "Jane Doe",
-      "email": "jane@ems.com",
+      "email": "jane@wmp.com",
       "phone": "+91-9876543210",
       "department": "Engineering",
       "designation": "Backend Engineer",
@@ -203,7 +203,7 @@ Retrieve a list of employees.
   ```json
   {
     "name": "Alice Smith",
-    "email": "alice@ems.com",
+    "email": "alice@wmp.com",
     "phone": "+91-9876543211",
     "department": "HR",
     "designation": "HR Generalist",
@@ -224,7 +224,7 @@ Retrieve a list of employees.
       "id": "new-uuid-...",
       "employeeId": "EMP-0026",
       "name": "Alice Smith",
-      "email": "alice@ems.com",
+      "email": "alice@wmp.com",
       ...
     }
   }
